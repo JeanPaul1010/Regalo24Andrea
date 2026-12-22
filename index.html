@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#123D2A">
+  <meta name="description" content="Un regalo navideño especial para Andrea.">
+  <title>Feliz Navidad, Andrea!</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="lights" aria-hidden="true">
+    <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+  </div>
+  <div id="snow" class="snow" aria-hidden="true"></div>
+
+  <main class="app-shell">
+    <section id="welcome" class="screen active" aria-labelledby="welcome-title">
+      <div class="gift-decoration" aria-hidden="true">
+        <div class="gift-box">
+          <div class="gift-lid"></div>
+          <div class="gift-bow bow-left"></div>
+          <div class="gift-bow bow-right"></div>
+        </div>
+      </div>
+
+      <article class="card welcome-card">
+        <div class="mini-tree" aria-hidden="true">
+          <span class="star">★</span>
+          <span class="tree-layer layer-top"></span>
+          <span class="tree-layer layer-middle"></span>
+          <span class="tree-layer layer-bottom"></span>
+          <span class="trunk"></span>
+        </div>
+        <p class="eyebrow">Un pequeño regalo especial</p>
+        <h1 id="welcome-title">🎄 ¡Feliz Navidad, Andrea! ❤️</h1>
+        <p class="welcome-message">
+          Espero que esta Navidad esté llena de momentos bonitos, alegría y muchas razones para sonreír.
+          Quería prepararte algo diferente, un pequeño regalo hecho especialmente para ti, porque hay amistades
+          que hacen que incluso los días más normales se conviertan en recuerdos especiales.
+        </p>
+        <p class="welcome-question">Así que preparé algo para poner a prueba cuánto recuerdas de todas nuestras conversaciones y momentos. ¿Estás lista?</p>
+        <button id="open-gift" class="primary-button" type="button">
+          <span aria-hidden="true">🎁</span> Abrir mi regalo
+        </button>
+        <p class="from">Hecho con cariño por Jean Paul</p>
+      </article>
+    </section>
+
+    <section id="quiz" class="screen" aria-labelledby="quiz-title" aria-live="polite">
+      <article class="card quiz-card">
+        <header class="quiz-header">
+          <p class="eyebrow">Test navideño de recuerdos</p>
+          <h2 id="quiz-title">¿Cuánto recuerdas de nuestra amistad? 🎄</h2>
+          <p class="quiz-subtitle">Diez preguntas, muchos recuerdos y una pequeña prueba para descubrir cuánto recuerdas de nuestras conversaciones.</p>
+        </header>
+
+        <div class="progress-meta">
+          <span id="question-counter">Pregunta 1 de 10</span>
+          <span id="progress-percent">0%</span>
+        </div>
+        <div class="progress-track" role="progressbar" aria-label="Progreso del test" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+          <div id="progress-bar" class="progress-bar"></div>
+        </div>
+
+        <div id="question-area" class="question-area">
+          <h3 id="question-text"></h3>
+          <div id="answers" class="answers" role="radiogroup" aria-labelledby="question-text"></div>
+        </div>
+
+        <button id="next-button" class="primary-button next-button" type="button" disabled>
+          Siguiente <span aria-hidden="true">→</span>
+        </button>
+      </article>
+    </section>
+
+    <section id="results" class="screen" aria-labelledby="results-title" aria-live="polite">
+      <article class="card results-card">
+        <div id="celebration" class="celebration" aria-hidden="true"></div>
+        <div class="result-icon" aria-hidden="true">⭐</div>
+        <p class="eyebrow">Resultados navideños</p>
+        <h2 id="results-title">¡Terminaste el test, Andrea! ❤️</h2>
+        <div class="score-box">
+          <strong id="score">0</strong>
+          <span>/ 10 respuestas correctas</span>
+        </div>
+        <p id="result-message" class="result-message"></p>
+        <p class="final-message">
+          Y recuerda, Andrea: este pequeño test es solamente una excusa para recordarte lo bonito que es compartir momentos y conversaciones contigo.
+          Gracias por esta amistad y por todos los recuerdos. Espero que tengas una Navidad preciosa y que el próximo año nos regale muchísimas historias más. ❤️
+        </p>
+        <button id="restart-button" class="primary-button" type="button">
+          <span aria-hidden="true">🎁</span> Volver a jugar
+        </button>
+        <p class="from">Hecho con cariño por Jean Paul</p>
+      </article>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
