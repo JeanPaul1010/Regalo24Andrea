@@ -1,17 +1,17 @@
 const questions = [
   {
     question: "¿Cómo se llaman mis dos gatos?",
-    options: ["Lucas y Luna", "Ángel y Mía", "Simón y Lola"],
+    options: ["Lucas y Luna", "Ángel y Mía", "Angelica y Milo"],
     correct: "Ángel y Mía"
   },
   {
     question: "¿Qué colección de videojuegos de misterio me compartiste para que la descargara?",
-    options: ["Cube Escape", "Rusty Lake", "Fran Bow"],
+    options: ["Cube Escape", "Rusty Lake", "Granny"],
     correct: "Cube Escape"
   },
   {
     question: "¿Qué número elegimos como especial?",
-    options: ["El 7", "El 5", "El 3"],
+    options: ["El 11", "El 5", "El 3"],
     correct: "El 3"
   },
   {
@@ -26,7 +26,7 @@ const questions = [
   },
   {
     question: "¿Qué navegador te recomendé instalar para dejar de utilizar Chrome?",
-    options: ["Firefox", "Brave", "Opera GX"],
+    options: ["Edge", "Brave", "Opera GX"],
     correct: "Brave"
   },
   {
@@ -36,17 +36,17 @@ const questions = [
   },
   {
     question: "¿Cuál era el nombre de la primera película que nos vimos juntos?",
-    options: ["After Yang", "Bugonia", "Poor Things"],
+    options: ["The Drama", "Bugonia", "Poor Things"],
     correct: "Bugonia"
   },
   {
     question: "¿En qué grado estudiábamos cuando nos conocimos?",
-    options: ["Octavo grado", "Séptimo grado", "Noveno grado"],
+    options: ["Octavo grado", "Séptimo grado", "Sexto grado"],
     correct: "Séptimo grado"
   },
   {
-    question: "¿Qué serie de Netflix le recomendó Andrea a Jean Paul por primera vez?",
-    options: ["Snabba Cash", "Dark", "Élite"],
+    question: "¿Qué serie le recomendó Andrea a Jean Paul por primera vez?",
+    options: ["Snabba Cash", "Dark", "Arcane"],
     correct: "Snabba Cash"
   }
 ];
@@ -163,15 +163,15 @@ function goNext() {
 
 function getResultMessage(score) {
   if (score <= 3) {
-    return "¡Andrea! Parece que todavía quedan algunas historias por recordar, jajaja. Pero eso no importa, porque lo bonito de una amistad no está en recordar absolutamente todo, sino en todos esos momentos que hemos compartido. Gracias por formar parte de ellos y por tantas conversaciones que seguramente seguiremos recordando. ¡Feliz Navidad! ❤️";
+    return "¡Andrea! Parece que todavía quedan algunas cositas que recordar, JAJAJAJ. Pero tranquis, igual me gusta hablar mucho contigo. Gracias por tantas conversaciones que seguramente recordare por siempre. ¡Feliz Navidad! ❤️";
   }
   if (score <= 6) {
-    return "¡Muy bien, Andrea! Se nota que algunos recuerdos siguen bastante presentes, aunque todavía tenemos unas cuantas historias que repasar, jajaja. Me alegra haber compartido tantas conversaciones y momentos contigo. Espero que sigamos acumulando muchísimos recuerdos más. ¡Feliz Navidad! 🎄";
+    return "¡Muy bien, Andrea! Se nota que algunos recuerdos siguen bastante presentes, aunque todavía tenemos unas cuantas conversaciones que repasar, JAJAJAJ. Me alegra haber compartido tantas conversaciones y demas cositas contigo. Espero que sigamos acumulando muchísimas conversaciones más. ¡Feliz Navidad! 🎄";
   }
   if (score <= 9) {
-    return "¡Andrea, tienes muy buena memoria! Parece que has estado prestando atención a nuestras conversaciones y a esos pequeños detalles que hacen especial nuestra amistad. Me alegra mucho tener tantos recuerdos que podamos compartir. Gracias por ser parte de ellos. ¡Feliz Navidad! ❤️";
+    return "¡Andrea, tienes muy buena memoria! Nunca lo dude JAJAJAH. Parece que hubieras estado prestando atención a nuestras conversaciones y a esos pequeños detalles que te hacen tan especial. Me alegra mucho tener tantos recuerdos que podamos compartir jsjs. Gracias por ser parte de ellos. ¡Feliz Navidad! ❤️";
   }
-  return "¡PERFECTO, ANDREA! ¡10 DE 10! Definitivamente tienes una memoria increíble. Has demostrado que recuerdas hasta los pequeños detalles de nuestras conversaciones y eso me parece muy bonito. Espero que podamos seguir creando muchísimos recuerdos, compartiendo videojuegos, películas, canciones y conversaciones. ¡Te deseo una Navidad increíble! 🎄❤️";
+  return "¡PERFECTO ANDREAAAA! ¡10 DE 10! Definitivamente sos la mejor. me mostraste que recuerdas hasta los pequeños detalles de nuestras conversaciones y eso me hace muy feliz. Espero que podamos seguir creando muchísimos recuerdos, compartiendo Opiniones, películas, canciones y conversaciones. Gracias por todooooo, de verdad. ¡Te deseo una Navidad increíble! 🎄❤️";
 }
 
 function showResults() {
