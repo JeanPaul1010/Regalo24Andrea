@@ -67,6 +67,9 @@ const progressTrack = document.querySelector(".progress-track");
 const scoreElement = document.getElementById("score");
 const resultMessage = document.getElementById("result-message");
 const celebration = document.getElementById("celebration");
+const backgroundMusic = document.getElementById("background-music");
+const musicToggle = document.getElementById("music-toggle");
+const musicStatus = document.getElementById("music-status");
 
 let currentQuestion = 0;
 let answers = [];
@@ -81,6 +84,35 @@ function showScreen(screen) {
 function openGift() {
   showScreen(quizScreen);
   renderQuestion();
+  playBackgroundMusic();
+}
+
+function updateMusicControl() {
+  const isPlaying = !backgroundMusic.paused;
+  musicToggle.textContent = isPlaying ? "♫ Pausar música" : "♫ Activar música";
+  musicToggle.setAttribute("aria-label", isPlaying ? "Pausar música" : "Activar música");
+  musicToggle.setAttribute("aria-pressed", String(isPlaying));
+}
+
+async function playBackgroundMusic() {
+  try {
+    await backgroundMusic.play();
+    musicStatus.textContent = "Reproduciendo la canción de fondo.";
+  } catch {
+    musicStatus.textContent = "No se pudo iniciar la música. Usa el botón para volver a intentarlo.";
+  }
+  updateMusicControl();
+}
+
+function toggleBackgroundMusic() {
+  if (backgroundMusic.paused) {
+    playBackgroundMusic();
+    return;
+  }
+
+  backgroundMusic.pause();
+  musicStatus.textContent = "La música está pausada.";
+  updateMusicControl();
 }
 
 function renderQuestion() {
@@ -236,4 +268,8 @@ function createSnow() {
 openGiftButton.addEventListener("click", openGift);
 nextButton.addEventListener("click", goNext);
 restartButton.addEventListener("click", resetQuiz);
+musicToggle.addEventListener("click", toggleBackgroundMusic);
+backgroundMusic.addEventListener("error", () => {
+  musicStatus.textContent = "No se pudo cargar la canción. Comprueba que el archivo esté junto a index.html.";
+});
 createSnow();

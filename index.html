@@ -13,6 +13,13 @@
     <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
   </div>
   <div id="snow" class="snow" aria-hidden="true"></div>
+  <audio id="background-music" src="cancion%20de%20fondo.mp3" loop preload="auto"></audio>
+  <div class="music-control">
+    <button id="music-toggle" class="music-button" type="button" aria-label="Activar música" aria-pressed="false">
+      ♫ Activar música
+    </button>
+    <span id="music-status" class="visually-hidden" aria-live="polite">La música empezará al abrir el regalo.</span>
+  </div>
 
   <main class="app-shell">
     <section id="welcome" class="screen active" aria-labelledby="welcome-title">
