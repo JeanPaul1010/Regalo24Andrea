@@ -54,9 +54,16 @@ const questions = [
 const welcomeScreen = document.getElementById("welcome");
 const quizScreen = document.getElementById("quiz");
 const resultsScreen = document.getElementById("results");
+const giftQuestionScreen = document.getElementById("gift-question");
 const openGiftButton = document.getElementById("open-gift");
 const nextButton = document.getElementById("next-button");
 const restartButton = document.getElementById("restart-button");
+const continueToGiftButton = document.getElementById("continue-to-gift");
+const giftYesButton = document.getElementById("gift-yes");
+const giftNoButton = document.getElementById("gift-no");
+const giftQuestionTitle = document.getElementById("gift-question-title");
+const giftQuestionMessage = document.getElementById("gift-question-message");
+const giftThankYou = document.getElementById("gift-thank-you");
 const questionArea = document.getElementById("question-area");
 const questionText = document.getElementById("question-text");
 const answersContainer = document.getElementById("answers");
@@ -74,11 +81,51 @@ const musicStatus = document.getElementById("music-status");
 let currentQuestion = 0;
 let answers = [];
 let selectedAnswer = null;
+let noThanksCount = 0;
+const noThanksMessages = [
+  ["¿Segura que no te gustó?"],
+  ["¿Ni un poquito?"],
+  ["Piénsalo otra vez, porfiii ", "Prometo que el «Sí» viene con un abrazo navideño imaginario JAJAJAJ"],
+  ["¿Y si ese «No» se te resbalo :(", "última oportunidad"],
+  ["Que conste que te pregunte por las buenas", "Te gusto el regalo? :)"]
+];
 
 function showScreen(screen) {
-  [welcomeScreen, quizScreen, resultsScreen].forEach((item) => item.classList.remove("active"));
+  [welcomeScreen, quizScreen, resultsScreen, giftQuestionScreen].forEach((item) => item.classList.remove("active"));
   screen.classList.add("active");
   window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function openGiftQuestion() {
+  resetGiftQuestion();
+  showScreen(giftQuestionScreen);
+}
+
+function resetGiftQuestion() {
+  noThanksCount = 0;
+  giftQuestionTitle.textContent = "¿Te gustó tu regalo, Andrea? 🎁";
+  giftQuestionMessage.textContent = "Lo preparé con cariño para ti ❤️";
+  giftYesButton.style.setProperty("--yes-growth", "0");
+  giftYesButton.hidden = false;
+  giftNoButton.hidden = false;
+  giftThankYou.hidden = true;
+}
+
+function sayNoToGift() {
+  noThanksCount += 1;
+  const message = noThanksMessages[Math.min(noThanksCount - 1, noThanksMessages.length - 1)];
+  giftQuestionTitle.textContent = message[0];
+  giftQuestionMessage.textContent = message[1];
+  giftYesButton.style.setProperty("--yes-growth", String(Math.min(noThanksCount, 5)));
+  giftNoButton.hidden = noThanksCount >= noThanksMessages.length;
+}
+
+function acceptGift() {
+  giftYesButton.hidden = true;
+  giftNoButton.hidden = true;
+  giftQuestionTitle.textContent = "¡Sabía que te iba a gustar! 💖";
+  giftQuestionMessage.textContent = "";
+  giftThankYou.hidden = false;
 }
 
 function openGift() {
@@ -238,6 +285,7 @@ function resetQuiz() {
   answers = [];
   selectedAnswer = null;
   celebration.replaceChildren();
+  resetGiftQuestion();
   showScreen(welcomeScreen);
   progressBar.style.width = "0%";
   progressPercent.textContent = "0%";
@@ -268,6 +316,9 @@ function createSnow() {
 openGiftButton.addEventListener("click", openGift);
 nextButton.addEventListener("click", goNext);
 restartButton.addEventListener("click", resetQuiz);
+continueToGiftButton.addEventListener("click", openGiftQuestion);
+giftNoButton.addEventListener("click", sayNoToGift);
+giftYesButton.addEventListener("click", acceptGift);
 musicToggle.addEventListener("click", toggleBackgroundMusic);
 backgroundMusic.addEventListener("error", () => {
   musicStatus.textContent = "No se pudo cargar la canción. Comprueba que el archivo esté junto a index.html.";

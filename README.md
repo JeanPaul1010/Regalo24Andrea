@@ -1,6 +1,6 @@
 # Feliz Navidad, Andrea
 
-Feliz navidad para mi mejor amiga 
+Tarjeta navideña interactiva hecha con HTML, CSS y JavaScript puro. La canción `cancion de fondo.mp3` se reproduce en bucle al abrir el regalo; el control flotante permite pausarla o reanudarla.
 
 ## Vista previa local
 
