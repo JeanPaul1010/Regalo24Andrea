@@ -489,6 +489,64 @@ h2 {
   font-weight: 700;
 }
 
+.result-details {
+  margin: 22px 0 18px;
+  text-align: left;
+}
+
+.result-details h3 {
+  margin: 0 0 12px;
+  color: var(--pine);
+  font-size: 1.15rem;
+  text-align: center;
+}
+
+.result-list {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.result-item {
+  border: 1px solid #dfdacb;
+  border-left: 5px solid var(--light-green);
+  border-radius: 12px;
+  padding: 12px 14px;
+  background: #fffdf8;
+}
+
+.result-item.incorrect {
+  border-left-color: var(--red);
+}
+
+.result-item h4 {
+  display: inline;
+  margin: 0;
+  color: var(--pine);
+  font-size: 0.96rem;
+  line-height: 1.4;
+}
+
+.result-status {
+  display: inline-block;
+  margin-left: 8px;
+  color: #426d38;
+  font-size: 0.82rem;
+  font-weight: 800;
+}
+
+.incorrect .result-status {
+  color: var(--red);
+}
+
+.result-answer {
+  margin: 8px 0 0;
+  font-size: 0.88rem;
+  line-height: 1.45;
+}
+
 .final-message {
   margin: 14px auto 18px;
   font-size: 0.88rem;

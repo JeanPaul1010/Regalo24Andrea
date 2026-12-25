@@ -73,6 +73,7 @@ const progressPercent = document.getElementById("progress-percent");
 const progressTrack = document.querySelector(".progress-track");
 const scoreElement = document.getElementById("score");
 const resultMessage = document.getElementById("result-message");
+const resultList = document.getElementById("result-list");
 const celebration = document.getElementById("celebration");
 const backgroundMusic = document.getElementById("background-music");
 const musicToggle = document.getElementById("music-toggle");
@@ -260,8 +261,31 @@ function showResults() {
 
   scoreElement.textContent = String(score);
   resultMessage.textContent = getResultMessage(score);
+  renderResultDetails();
   showScreen(resultsScreen);
   createCelebration();
+}
+
+function renderResultDetails() {
+  resultList.replaceChildren();
+
+  questions.forEach((item, index) => {
+    const isCorrect = answers[index] === item.correct;
+    const resultItem = document.createElement("li");
+    const question = document.createElement("h4");
+    const answer = document.createElement("p");
+    const status = document.createElement("span");
+
+    resultItem.className = `result-item ${isCorrect ? "correct" : "incorrect"}`;
+    question.textContent = `${index + 1}. ${item.question}`;
+    answer.className = "result-answer";
+    answer.textContent = `Tu respuesta: ${answers[index]}`;
+    status.className = "result-status";
+    status.textContent = isCorrect ? "✓ ¡Acertaste!" : "✗ Fallaste";
+
+    resultItem.append(question, status, answer);
+    resultList.appendChild(resultItem);
+  });
 }
 
 function createCelebration() {
